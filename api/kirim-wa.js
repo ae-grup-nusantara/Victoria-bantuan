@@ -30,7 +30,7 @@ module.exports = async (req, res) => {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        to: "6282282333984", // Nomor WA Admin
+        to: "6281918500110", // Nomor WA Admin
         text: text 
       })
     });
