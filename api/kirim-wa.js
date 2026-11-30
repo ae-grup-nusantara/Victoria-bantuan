@@ -19,23 +19,36 @@ module.exports = async (req, res) => {
   try {
     const { text } = req.body;
 
-    // GANTI DENGAN API KEY ASLI ANDA JIKA SUDAH DIGANTI
-    const API_KEY = "sk-api-3en3pv71jxwjro2ytvnxtllklb5hl7llqsm2bqta"; 
-    
-    // Tembak API VPS Murah
-    const response = await fetch("https://my.vpsmurah.co.id/api/svc/v1/wa-api/messages", {
+    // ==========================================
+    // MEMBACA DARI ENVIRONMENT VARIABLES VERCEL
+    // ==========================================
+    const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+    const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
+
+    // Validasi jika env belum diset
+    if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+      throw new Error("Environment Variable Telegram belum dikonfigurasi di Vercel.");
+    }
+
+    // Tembak API Telegram
+    const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${API_KEY}`,
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        to: "628137824473", // Nomor WA Admin
-        text: text 
+        chat_id: TELEGRAM_CHAT_ID,
+        text: text,
+        parse_mode: "Markdown" 
       })
     });
 
     const data = await response.json();
+
+    if (!data.ok) {
+        throw new Error(data.description || "Gagal mengirim pesan ke Telegram");
+    }
+
     return res.status(200).json({ success: true, data });
 
   } catch (error) {
