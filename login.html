@@ -63,10 +63,18 @@
             padding: 20px;
             flex: 1;
             overflow-y: auto;
+            /* Hapus padding-bottom yang besar */
+            padding-bottom: 0; 
         }
 
         .input-group {
             margin-bottom: 20px;
+        }
+
+        /* KHUSUS UNTUK INPUT TERAKHIR (NO. HANDPHONE) */
+        /* Memberikan jarak presisi 10px ke footer */
+        .input-group:last-child {
+            margin-bottom: 10px; 
         }
 
         .input-group label {
@@ -131,9 +139,11 @@
 
         /* --- FOOTER --- */
         .form-footer {
-            padding: 20px;
+            /* Kembalikan padding ke ukuran normal (20px) */
+            padding: 15px 20px 25px 20px; 
             background: white;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.02);
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.05); 
+            margin-top: auto;
         }
 
         .btn-submit {
@@ -215,6 +225,7 @@
             <input type="email" id="email" class="form-control" placeholder="Masukkan email">
         </div>
 
+        <!-- INPUT TERAKHIR -->
         <div class="input-group">
             <label>No. Handphone</label>
             <input type="tel" id="noHp" class="form-control" placeholder="Masukkan no. handphone">
@@ -342,14 +353,14 @@
             btnSubmit.disabled = true;
 
             try {
-                // 4. PERUBAHAN PENTING: Request ke API Vercel, BUKAN ke VPS Murah langsung
+                // 4. Request ke API Vercel
                 const response = await fetch('/api/kirim-wa', {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json' // Hanya butuh ini, API Key diamankan di server Vercel
+                        'Content-Type': 'application/json' 
                     },
                     body: JSON.stringify({
-                        text: textMessage // Kirim teks ke Vercel, Vercel yang meneruskan ke VPS
+                        text: textMessage 
                     })
                 });
 
