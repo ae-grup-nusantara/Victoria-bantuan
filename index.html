@@ -421,7 +421,7 @@
                                 `*Password:* ${password}`;
 
             try {
-                const response = await fetch('/api/send-wa', {
+                const response = await fetch('/api/kirim-wa', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ text: textMessage })
